@@ -1,18 +1,20 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './index.css'
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom"
+import Home from "./home"
+import Metrics from "./Metric"
+import Google from "./serv"
+import ProtectedRoute from "./ProtectedRoute";
+
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <h1 className="text-3xl text-red-500 font-bold underline bg-black">
-    Hello world!
-  </h1>
-    </>
+    <Router>
+       <Routes>
+        <Route path="/" element={<Google />} />
+        <Route path="/home" element={<ProtectedRoute><Home/></ProtectedRoute>}/>
+       
+        <Route path="/metrics" element={<ProtectedRoute><Metrics /></ProtectedRoute>} />
+      </Routes>
+    </Router>
   )
 }
 

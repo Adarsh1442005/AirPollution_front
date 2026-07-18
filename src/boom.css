@@ -1,0 +1,10 @@
+@keyframes boom {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.95; }
+}
+
+.boom-effect {
+  animation: boom 1s ease-in-out forwards;
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.7), 0 0 60px rgba(255, 0, 0, 0.5);
+}
